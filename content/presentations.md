@@ -4,6 +4,13 @@ date: 2026-09-15
 description: "Talks and transcripts from Bradlee Frazer and Richard Hundhausen on protecting your code and owning what AI writes."
 ---
 
+#### .NET Rocks!
+November 2026 | [Listen](https://www.dotnetrocks.com/details/2030)
+
+Episode 2030 of *.NET Rocks!* features hosts Carl Franklin and Richard Campbell in conversation with Richard Hundhausen and Brad Frazer about the current state of copyright for AI-generated code. Brad walks through recent US cases, including *Thaler v. Perlmutter*, which held that work created by AI alone is not subject to copyright, and the conversation turns to what that means for software ownership when you license or sell what you build. More case law is still coming, and in the meantime the advice is to talk with legal counsel if you need to protect your code.
+
+---
+
 #### Interface Boise
 August 2026 | [Transcript](/presentations/transcripts/interface-boise/)
 
