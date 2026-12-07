@@ -331,6 +331,18 @@ img { max-width: 100%; }
 .content li { margin: .3rem 0; }
 .content ul li::marker { color: var(--accent); }
 .content a { color: var(--accent-2); text-decoration: underline; text-underline-offset: 2px; text-decoration-color: color-mix(in srgb, var(--accent-2) 45%, transparent); }
+/* PDF download link (workshops page) */
+.content .pdf-download { margin: 1.4rem 0; }
+.content .pdf-download a { display: inline-flex; align-items: center; gap: .85rem; padding: .7rem 1.1rem .7rem .85rem; background: var(--panel); border: 1px solid var(--border-strong); border-radius: 9px; color: var(--fg); text-decoration: none; }
+.content .pdf-download a:hover { background: var(--panel-2); border-color: var(--tok-op); }
+.pdf-icon { flex: none; overflow: visible; }
+.pdf-icon .pdf-page { fill: var(--panel); stroke: var(--border-strong); stroke-width: 1.5; }
+.pdf-icon .pdf-fold { fill: none; stroke: var(--border-strong); stroke-width: 1.5; }
+.pdf-icon .pdf-band { fill: var(--tok-op); }
+.pdf-icon .pdf-label { fill: var(--accent-ink); font-family: var(--sans); font-weight: 700; font-size: 10px; letter-spacing: .04em; }
+.pdf-text { display: flex; flex-direction: column; line-height: 1.3; }
+.pdf-text strong { font-family: var(--sans); font-weight: 600; }
+.pdf-meta { font-family: var(--mono); font-size: .8rem; color: var(--fg-muted); }
 .content a:hover { text-decoration-color: var(--accent-2); }
 .content strong { color: var(--fg); font-weight: 700; }
 .content em { color: var(--fg-muted); }

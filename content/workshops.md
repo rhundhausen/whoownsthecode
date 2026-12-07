@@ -9,6 +9,18 @@ AI now writes much of the code that companies ship, and under U.S. law, copyrigh
 
 The full day is about 6.5 hours of instruction, plus lunch and breaks, organized into six modules. You work through a printed workbook of individual exercises, short case studies, and a quiz for each module, along with class discussions and a live demo. The class covers U.S. law. It is educational and is not legal advice.
 
+<div class="pdf-download">
+  <a href="/downloads/wotc.pdf" download="wotc.pdf" type="application/pdf">
+    <svg class="pdf-icon" viewBox="0 0 40 48" width="40" height="48" aria-hidden="true" focusable="false">
+      <path class="pdf-page" d="M5 1.5h20.5L36.5 12.5V44a2.5 2.5 0 0 1-2.5 2.5H5A2.5 2.5 0 0 1 2.5 44V4A2.5 2.5 0 0 1 5 1.5z"/>
+      <path class="pdf-fold" d="M25.5 1.5v8.5a2.5 2.5 0 0 0 2.5 2.5h8.5"/>
+      <rect class="pdf-band" x="0" y="24" width="30" height="15" rx="2.5"/>
+      <text class="pdf-label" x="15" y="35.2" text-anchor="middle">PDF</text>
+    </svg>
+    <span class="pdf-text"><strong>Download the course outline</strong><span class="pdf-meta">One page, PDF</span></span>
+  </a>
+</div>
+
 #### Who it is for
 Software professionals, engineering managers, IT directors, founders and executives, in-house counsel, and compliance and risk staff. No legal or coding background is assumed.
 
