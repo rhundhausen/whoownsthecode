@@ -1,14 +1,39 @@
 ---
 title: "Workshops"
 date: 2026-09-15
-description: "Half-day and full-day workshops for leaders, developers, and counsel on AI-generated code, copyright ownership, open source obligations, and risk."
+description: "Who Owns the Code is a one-day class for software professionals, managers, executives, and counsel on AI-generated code, U.S. copyright ownership, and practical ways to limit the risk."
 ---
 
-### Executive Workshop: AI, Copyright & IP (half day)
-This workshop is designed for technology and business leaders who need to understand the evolving intersection of AI, software development, and intellectual property. It covers key legal and technical issues around copyright ownership, AI-generated code, open source licensing, and protecting innovation. Delivered jointly by an IP attorney and a software delivery consultant, the session grounds every legal concept in how development teams actually work. Participants leave with a decision framework for AI tool adoption, questions to ask their legal and engineering teams, and a clear picture of where their company's IP strategy is exposed in an AI-driven landscape.
+### Who Owns the Code (one day)
+AI now writes much of the code that companies ship, and under U.S. law, copyright may not apply to code that no human authored. That can leave parts of your software with no owner. Who Owns the Code is a one-day, instructor-led class that explains the problem in plain language and shows what you can do about it, in the code and in the business. It was created by IP attorney Brad Frazer and software delivery consultant Richard Hundhausen, the team behind whoownsthecode.com.
 
-### AI Risk Mitigation for Legal & Compliance (full day)
-This workshop is tailored for in-house legal, compliance, and risk management professionals navigating the complexities of AI in software development. It provides a comprehensive overview of U.S. copyright law, ownership issues, open source obligations, and recent U.S. case law impacting AI-generated content, taught by the attorney-and-technologist team behind whoownsthecode.com. Special focus is given to practical risk mitigation, and attendees leave with sample contract language, a policy development checklist, documentation templates for establishing human authorship, and a model internal review process they can adapt to their organization.
+The full day is about 6.5 hours of instruction, plus lunch and breaks, organized into six modules. You work through a printed workbook of individual exercises, short case studies, and a quiz for each module, along with class discussions and a live demo. The class covers U.S. law. It is educational and is not legal advice.
+
+#### Who it is for
+Software professionals, engineering managers, IT directors, founders and executives, in-house counsel, and compliance and risk staff. No legal or coding background is assumed.
+
+#### What you will learn
+- Why AI-generated code may have no owner, and why that matters
+- The current U.S. landscape: statutes, cases, Copyright Office guidance, and pending litigation
+- Practical ways to own more of what you ship and to limit the risk of what you cannot own
+- How those ideas apply in realistic case studies
+- Your own risk persona and [assessment](/assessment/) score, and a first action plan to take with you
+
+#### The six modules
+Each module answers one question.
+
+1. **The Problem: Why should I care?** AI now writes the code, why ownership matters, and inbound and outbound risk.
+2. **Copyright and Ownership: What does the law say?** Copyright basics, who owns it, registration and enforcement, and AI and authorship.
+3. **Build It to Own It: What can my teams do in the code?** Choosing how much AI to use, maximizing human authorship, keeping the code clean, documenting provenance, and governing AI use.
+4. **Protect What You Build: What can the law and the business do?** Registration, contracts, trade secrets, patents and trademarks, business strategies, diligence, insurance, and exits.
+5. **Case Studies: What does it look like in practice?** Building with AI, buying and outsourcing, and regulated and open code.
+6. **The Assessment: Where do I stand, and what do I do first?** The risk personas, the whoownsthecode.com [assessment](/assessment/), and your action plan.
+
+#### What you leave with
+- The printed workbook
+- A folder of reference material: Copyright Office guidance, key court decisions, how-to guides, and sample policies and agreements
+- Your own assessment results
+- A personal action plan
 
 [Contact us](/contact/) for more details and pricing.
 
