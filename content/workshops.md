@@ -17,7 +17,7 @@ The full day is about 6.5 hours of instruction, plus lunch and breaks, organized
       <rect class="pdf-band" x="0" y="24" width="30" height="15" rx="2.5"/>
       <text class="pdf-label" x="15" y="35.2" text-anchor="middle">PDF</text>
     </svg>
-    <span class="pdf-text"><strong>Download the course outline</strong><span class="pdf-meta">One page, PDF</span></span>
+    <span class="pdf-text">Download the course outline</span>
   </a>
 </div>
 
