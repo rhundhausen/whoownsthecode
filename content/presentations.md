@@ -4,6 +4,14 @@ date: 2026-09-15
 description: "Talks and transcripts from Bradlee Frazer and Richard Hundhausen on protecting your code and owning what AI writes."
 ---
 
+#### Inspect and Adapt
+<!-- TODO: replace "Link coming soon" with [Listen](<url>) once Construx publishes the episode, and add the episode number if it has one. -->
+December 2026 | Link coming soon
+
+Construx's *Inspect and Adapt* podcast features host Mark Griffin and Construx principal consultant Steve Tockey in conversation with Brad Frazer and Richard Hundhausen, a follow-on to the show's earlier episode on intellectual property in software. Brad lays out the copyright basics (human authorship, fixation, work for hire, and assignments) and the line of cases from *Thaler v. Perlmutter* to the pending *Allen v. Perlmutter*, and explains why a "co-authored by" line in AI-generated code carries no weight in court. Steve brings model-driven development into the discussion, which leads to the question of where the intellectual property actually lives: the human-authored model, the generated code, or a patent on what the model describes.
+
+---
+
 #### .NET Rocks!
 November 2026 | [Listen](https://www.dotnetrocks.com/details/2030)
 
