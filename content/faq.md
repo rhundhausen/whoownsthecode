@@ -18,6 +18,10 @@ Prompts are instructions, and the model decides how to carry them out. The Copyr
 Only the portions created or significantly modified by a human author qualify. Pure AI output cannot be copyrighted.
 {{< /faqitem >}}
 
+{{< faqitem q="The President now appoints the head of the Copyright Office. Does that change the rule?" >}}
+No. The human authorship requirement comes from the Copyright Act as the courts have read it, most recently in *Thaler v. Perlmutter*, which the Supreme Court declined to review. A new Register cannot change that. What the Copyright Office controls is its own guidance and registration practice, including where it draws the line on how much human input is enough. That guidance could shift under new leadership, so watch it, but do not plan around the core rule going away. See [the Developments post](/developments/register-of-copyrights-presidential-appointee/).
+{{< /faqitem >}}
+
 {{< faqitem q="But I paid for it. Doesn't that make it mine?" >}}
 No. Payment is irrelevant to copyright ownership. Ownership follows authorship: work created by an employee within the scope of employment belongs to the employer as a work made for hire, and anyone else who writes code keeps the copyright unless they sign a written assignment. The development shop you pay $250,000 to build your application still owns the copyright in that code unless the contract assigns it to you in writing, and the same is true of a freelancer you pay by the hour. AI-generated code adds a second problem: there is no author at all, so there is no copyright for anyone to assign to you, no matter what you paid for the tool or the prompts.
 {{< /faqitem >}}
@@ -155,7 +159,7 @@ Lenders routinely take a security interest in all of a borrower's assets, includ
 ## Patents, Disclosure & Other Law
 
 {{< faqitem q="If copyright won't protect AI output, can I patent it instead?" >}}
-Not if the AI did the inventing. In *Thaler v. Vidal*, the Federal Circuit held that an inventor under the Patent Act must be a natural person, and the Supreme Court declined to review that decision. USPTO guidance allows patents on AI-assisted inventions where a natural person contributed to the conception of the invention; an invention with no human inventive contribution is not patentable. Submitting an invention that an AI conceived, and naming a human as the inventor, risks invalidating the patent later. So for purely AI-generated work, copyright says no and patent says no. See the [Resources](/resources/) page.
+Not if the AI did the inventing. In *Thaler v. Vidal*, the Federal Circuit held that an inventor under the Patent Act must be a natural person, and the Supreme Court declined to review that decision. <!-- BRAD: confirm wording --> USPTO guidance allows patents on AI-assisted inventions where a natural person conceived the invention and used AI as a tool (Revised Inventorship Guidance for AI-Assisted Inventions, 90 Fed. Reg. 54,636 (Nov. 28, 2025)); an invention with no human inventive contribution is not patentable. Submitting an invention that an AI conceived, and naming a human as the inventor, risks invalidating the patent later. So for purely AI-generated work, copyright says no and patent says no. See the [Resources](/resources/) page.
 {{< /faqitem >}}
 
 {{< faqitem q="Can putting an invention into an AI prompt hurt my patent or trade-secret rights?" >}}
@@ -163,7 +167,11 @@ It can. You typically have no confidentiality agreement with the AI vendor, so d
 {{< /faqitem >}}
 
 {{< faqitem q="Do I have to disclose that I used AI?" >}}
-Increasingly, yes. A growing body of law targets disclosure rather than prohibition: the EU AI Act's transparency obligations, California's AI Transparency Act, Utah's AI Policy Act, and a growing number of other state laws, including several in Idaho. Most of these focus on consumer-facing AI content and interactions rather than internal code generation, but the direction is clear. Beyond legal obligations, buyers, investors, and customers are asking the question directly, and a product that cannot carry the normal warranties may need to disclose why.
+Increasingly, yes. A growing body of law targets disclosure rather than prohibition: California's AI Transparency Act, Utah's AI Policy Act, and a growing number of other state laws, including several in Idaho. Most of these focus on consumer-facing AI content and interactions rather than internal code generation, but the direction is clear. Beyond legal obligations, buyers, investors, and customers are asking the question directly, and a product that cannot carry the normal warranties may need to disclose why.
+{{< /faqitem >}}
+
+{{< faqitem q="Does it matter how the AI model was trained?" >}}
+It matters, but it is a different question from ownership. The training cases ask whether the vendor infringed when it built the model. In 2026 the Third Circuit held in *Thomson Reuters v. Ross* that training a competing, non-generative tool on copyrighted material was not fair use, and the generative AI cases are still working through the courts. However those come out, the output rule stays the same: code with no human author has no copyright. A lawfully trained model does not give you ownership of what it writes, and an unlawfully trained one can add infringement risk on top. See the [Resources](/resources/#thomson-reuters-v-ross) page.
 {{< /faqitem >}}
 
 ## Investment, Audits & Exit Strategy

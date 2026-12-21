@@ -1,6 +1,7 @@
 {{/* Interior page shell: the markdown content sits inside an editor panel,
      with the page rendered as a file tab (e.g. faq.md). */}}
 <main class="page-main">
+  {{ if .Params.aitools }}{{ partial "home/ai-tools.html" . }}{{ end }}
   <div class="wrap">
     <article class="editor page-editor">
       <div class="editor-bar">

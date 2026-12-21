@@ -225,6 +225,9 @@ img { max-width: 100%; }
 /* ------------------------- HERO ---------------------------- */
 .hero { padding: clamp(1.8rem, 4vw, 3.2rem) 0 clamp(1rem, 2.5vw, 1.8rem); }
 .hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
+/* Homepage hero with no side card: one centered column and more air. */
+.hero-solo { padding: clamp(3rem, 9vw, 6.5rem) 0 clamp(3rem, 8vw, 5.5rem); }
+.hero-solo .hero-grid { grid-template-columns: 1fr; max-width: 48rem; }
 .hero h1 { font-family: var(--mono); font-weight: 800; font-size: clamp(2.3rem, 6.2vw, 4.1rem); line-height: 1.04; letter-spacing: -.02em; margin: .2rem 0 1rem; }
 .hero h1 .hl { display: block; }
 .hero h1 .q { color: var(--accent); }

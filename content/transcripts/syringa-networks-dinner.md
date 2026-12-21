@@ -352,4 +352,4 @@ Are there any questions? Do you feel beat up? Do you feel subjected to the whims
 
 ---
 
-*This page reflects current U.S. copyright law and general international principles. It is provided for educational purposes and does not constitute legal advice. Editorial notes were added after the event to clarify or correct points as spoken; the underlying remarks are unchanged.*
+*This page reflects current U.S. copyright law. Other jurisdictions treat AI authorship differently, and nothing here should be assumed to apply outside the United States. Provided for educational purposes; not legal advice. Editorial notes were added after the event to clarify or correct points as spoken; the underlying remarks are unchanged.*

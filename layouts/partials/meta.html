@@ -1,8 +1,22 @@
 {{ template "_internal/google_analytics.html" . }}
-{{ if eq .Site.Params.openGraph true }}
-{{ template "_internal/opengraph.html" . }}
-{{ end }}
-<meta name="description" content="{{ with .Params.description }}{{ . }}{{ else }}{{ with .Params.summary }}{{ . }}{{ else }}{{ with .Site.Params.Description }}{{ . }}{{ else }}{{ .Site.Title }}{{ end }}{{ end }}{{ end }}" />
+{{- $desc := or .Params.description .Params.summary .Site.Params.description .Site.Title -}}
+{{- $title := cond .IsHome .Site.Title (printf "%s | %s" .Title .Site.Title) -}}
+{{- $image := "images/logo.png" | absURL -}}
+<meta name="description" content="{{ $desc }}" />
+<!-- Open Graph and Twitter cards. Default share image: static/images/logo.png -->
+<meta property="og:title" content="{{ $title }}" />
+<meta property="og:description" content="{{ $desc }}" />
+<meta property="og:url" content="{{ .Permalink }}" />
+<meta property="og:site_name" content="{{ .Site.Title }}" />
+<meta property="og:type" content="{{ if and .IsPage (eq .Section "developments") }}article{{ else }}website{{ end }}" />
+<meta property="og:image" content="{{ $image }}" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="{{ $title }}" />
+<meta name="twitter:description" content="{{ $desc }}" />
+<meta name="twitter:image" content="{{ $image }}" />
+{{- with .Site.GetPage "/developments" }}{{ with .OutputFormats.Get "RSS" }}
+<link rel="alternate" type="application/rss+xml" title="Developments | {{ site.Title }}" href="{{ .Permalink }}" />
+{{- end }}{{ end }}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <meta name="color-scheme" content="light">

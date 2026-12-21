@@ -4,7 +4,11 @@
 <main>
 
   <!-- ===================== HERO ===================== -->
-  <section class="hero">
+  <!-- Kept deliberately short. The details that used to live here moved:
+       "Where it matters" to Resources (#why-ownership-matters), the AI-tools
+       strip to the Assessment page, the four risks to the FAQ and Resources,
+       and the case timeline to Developments and Resources. -->
+  <section class="hero hero-solo">
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <p class="eyebrow">For founders, executives, engineering leaders, and counsel</p>
@@ -14,132 +18,6 @@
         <div class="cta-row">
           <a class="btn btn-primary" href="/assessment">Take the risk assessment <span class="arrow" aria-hidden="true">-&gt;</span></a>
           <a class="btn btn-ghost" href="/faq">Read the FAQ</a>
-        </div>
-      </div>
-
-      <aside class="hero-card" aria-labelledby="matters-heading">
-        <p class="hero-card-kicker" id="matters-heading">Where it matters</p>
-        <ul class="matters">
-          <li><strong>Selling your company.</strong> The buyer's first question is "Do you own the code?"</li>
-          <li><strong>Raising a round.</strong> Investors will not fund an asset you cannot prove you own.</li>
-          <li><strong>Signing customer contracts.</strong> Every software license warrants title and promises to defend the customer.</li>
-          <li><strong>Borrowing against your IP.</strong> Lenders take a security interest in your copyrights.</li>
-          <li><strong>Stopping a copycat.</strong> Without a copyright, there is nothing to enforce.</li>
-        </ul>
-      </aside>
-    </div>
-  </section>
-
-  <!-- ===================== AI TOOLS STRIP ===================== -->
-  {{ partial "home/ai-tools.html" . }}
-
-  <!-- ===================== RISK POINTS ===================== -->
-  <section class="section" id="risks">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">The four things teams miss</p>
-        <h2>Four ways AI code puts ownership at risk</h2>
-        <p>Ownership is not a formality you fix later. It is decided by who authored the work, line by line.</p>
-      </div>
-
-      <div class="risk-grid">
-
-        <article class="risk">
-          <span class="idx" aria-hidden="true">1</span>
-          <h3>You cannot own what an AI wrote</h3>
-          <p>Code written entirely by an AI tool has no human author, so under U.S. copyright law it cannot be copyrighted, and you cannot own it.</p>
-        </article>
-
-        <article class="risk">
-          <span class="idx" aria-hidden="true">2</span>
-          <h3>"Vibe coding" is real exposure</h3>
-          <p>When you let the AI make the creative decisions, the code is not human-authored, and code that is not human-authored is not a protectable asset. Prompting, however detailed, is not authorship.</p>
-        </article>
-
-        <article class="risk">
-          <span class="idx" aria-hidden="true">3</span>
-          <h3>Mixed codebases are only partly yours</h3>
-          <p>In a codebase that mixes human and AI work, you own the parts a person meaningfully wrote. The AI-generated parts stay unprotected until a human reworks them with real creative judgment.</p>
-        </article>
-
-        <article class="risk">
-          <span class="idx" aria-hidden="true">4</span>
-          <h3>Open source is not "no copyright"</h3>
-          <p>Open source still has an owner; a license only works because someone holds the copyright. An open-source license placed on pure AI output has nothing behind it to enforce.</p>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================== CASE LAW TIMELINE ===================== -->
-  <section class="section cases" id="cases">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">What the courts and the Copyright Office have said</p>
-        <h2>The core rule is already settled</h2>
-        <p>These are not predictions. Each is a recent decision or report that hardened the rule: no human author, no protection.</p>
-      </div>
-
-      <ol class="timeline">
-
-        <li class="event">
-          <div class="event-when">
-            <span class="event-date">March 2026</span>
-            <span class="event-source">Supreme Court of the United States</span>
-          </div>
-          <div class="event-body">
-            <h3><a href="{{ "/resources/#supreme-court-declines-to-hear-thaler" | relURL }}">Supreme Court declines to hear Thaler; the human-authorship rule stands</a></h3>
-            <p>The Court declined to review the D.C. Circuit's ruling, leaving the human authorship requirement as settled U.S. copyright law unless Congress acts.</p>
-          </div>
-        </li>
-
-        <li class="event">
-          <div class="event-when">
-            <span class="event-date">March 2025</span>
-            <span class="event-source">Thaler v. Perlmutter</span>
-          </div>
-          <div class="event-body">
-            <h3><a href="{{ "/resources/#thaler-v-perlmutter" | relURL }}">Works created entirely by AI are not eligible for copyright</a></h3>
-            <p>The court confirmed that only humans can hold copyright protection; a work generated wholly by a machine has no author the law will recognize.</p>
-          </div>
-        </li>
-
-        <li class="event">
-          <div class="event-when">
-            <span class="event-date">February 2025</span>
-            <span class="event-source">Thomson Reuters v. Ross</span>
-          </div>
-          <div class="event-body">
-            <h3><a href="{{ "/resources/#thomson-reuters-v-ross" | relURL }}">First decision to reject a fair-use defense for AI training</a></h3>
-            <p>The first ruling to reject a fair-use defense for using copyrighted material to train an AI, narrowing a shield many teams assumed they had.</p>
-          </div>
-        </li>
-
-        <li class="event">
-          <div class="event-when">
-            <span class="event-date">January 2025</span>
-            <span class="event-source">U.S. Copyright Office report</span>
-          </div>
-          <div class="event-body">
-            <h3><a href="{{ "/resources/#the-copyright-office-report" | relURL }}">Only meaningful human creative input earns protection</a></h3>
-            <p>The Office stated that only the portions of a work carrying meaningful human creative input are eligible for protection. The AI-generated remainder is not.</p>
-          </div>
-        </li>
-
-      </ol>
-    </div>
-  </section>
-
-  <!-- ===================== CLOSING CTA ===================== -->
-  <section class="section closing">
-    <div class="wrap">
-      <div class="closing-inner">
-        <p class="eyebrow">It is all academic until you get sued, sell the company, or sign the contract</p>
-        <h2>Find out what you actually own</h2>
-        <p>A short assessment identifies your organization's AI-code risk persona, maps where AI-generated code sits in your product, and shows where your ownership quietly breaks down.</p>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="/assessment">Take the risk assessment <span class="arrow" aria-hidden="true">-&gt;</span></a>
         </div>
       </div>
     </div>
