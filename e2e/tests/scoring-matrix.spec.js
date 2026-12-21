@@ -5,7 +5,7 @@
 // WOTC_TEST_SECRET (see worker-email.spec.js).
 const { test, expect, request } = require("@playwright/test");
 
-const WORKER_URL = process.env.WORKER_URL || "https://ai-assessment-worker.richard-dd5.workers.dev";
+const WORKER_URL = process.env.WORKER_URL || "https://whoownsthecode-assessment.richard-dd5.workers.dev";
 const TEST_SECRET = process.env.WOTC_TEST_SECRET;
 
 // Every scored answer at its non-risky value -> both axes 0. The graded

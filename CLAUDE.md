@@ -7,7 +7,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 The marketing/content site for **whoownsthecode.com**, a site about the IP and copyright risks of AI-generated code. It has two independent deployable parts:
 
 1. **Hugo static site** (repo root) - the public website, deployed to Cloudflare Pages.
-2. **`ai-assessment-worker/`** - a standalone Cloudflare Worker that receives the AI risk assessment form (scores it and emails the result) and the site contact form (emails the message). It has its own `package.json` and deploys separately. It is not part of the Hugo build.
+2. **`ai-assessment-worker/`** - a standalone Cloudflare Worker that receives the AI risk assessment form (scores it and emails the result) and the site contact form (emails the message). It has its own `package.json` and its own deploy job (see Deployment). It is not part of the Hugo build.
 
 ## Commands
 
@@ -49,10 +49,12 @@ Three Playwright projects: **UI** drives the deployed page and persona wizard (n
 
 ## Deployment
 
-Two separate pipelines, do not assume one deploys the other:
+One workflow, `deploy-to-cloudflare.yml`, with two independent jobs. Both run on every push to `main` (and on manual dispatch); pushes that only touch `.github/workflows/**` are skipped. Both need the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repo secrets.
 
-- **Site**: GitHub Actions (`deploy-to-cloudflare.yml`) runs on push to `main`, builds with Hugo, and runs `wrangler pages deploy public --project-name=whoownsthecode`. Pushes that only touch `.github/workflows/**` are skipped. Requires `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` secrets.
-- **Worker**: deployed manually via `npm run deploy` from `ai-assessment-worker/`. Lives at `https://ai-assessment-worker.richard-dd5.workers.dev`. There is no CI for it.
+- **Site** (`deploy-site` job): builds with Hugo and runs `wrangler pages deploy public --project-name=whoownsthecode`.
+- **Worker** (`deploy-worker` job): runs `npm run deploy` (`wrangler deploy`) from `ai-assessment-worker/` on every push to `main`, whether or not the worker changed, so any push to `main` ships the current worker source. The Worker is named `whoownsthecode-assessment` and lives at `https://whoownsthecode-assessment.richard-dd5.workers.dev` (the folder is still `ai-assessment-worker/`). `npm run deploy` by hand still works for an out-of-band deploy.
+- **Worker config:** `ai-assessment-worker/wrangler.jsonc` is the authoritative config (Wrangler reads it in preference to `wrangler.toml`, which is a leftover). It holds the Worker `name`, the `EMAIL_FROM` var (the Resend sender, `Who Owns The Code <whoownsthecode@accentient.com>`; accentient.com is the verified Resend domain), and `observability`.
+- **Renaming the Worker:** rename it in the Cloudflare dashboard first, so the existing Worker and its secrets carry over, and only then change `name` in `wrangler.jsonc` (and the worker URL in `content/assessment.md`, `content/contact.md`, and the e2e `WORKER_URL` defaults). Changing the config first makes the next deploy create a brand-new Worker with no secrets, and the forms break.
 
 ## Architecture
 
@@ -84,7 +86,7 @@ Single-file Worker, default `fetch` export, no framework. Request flow:
 
 The same endpoint also serves the **contact form** (`content/contact.md`), discriminated by `form_type: "contact"`: after the shared honeypot + reCAPTCHA gate (steps 2-3), it skips scoring and emails the `name` / `email` / `subject` / `message` through Resend to `whoownsthecode@gmail.com` (reply-to the sender) instead of building the assessment report. Both forms use the same worker URL and the same public reCAPTCHA site key.
 
-Secrets the worker expects (set via `wrangler secret`, never committed): `RECAPTCHA_SECRET`, `RESEND_API_KEY`. The reCAPTCHA **site** key is public and hardcoded in `content/assessment.md`.
+Secrets the worker expects (set via `wrangler secret`, never committed): `RECAPTCHA_SECRET`, `RESEND_API_KEY`, `TEST_SECRET`. Plain var (in `wrangler.jsonc`): `EMAIL_FROM`, the From address on every email. Emails to `whoownsthecode@gmail.com` (contact and the internal assessment copy) have subjects prefixed `[Who Owns The Code] `; the visitor copy does not, and its failure is logged with `console.error` but does not fail the request. The reCAPTCHA **site** key is public and hardcoded in `content/assessment.md`.
 
 When editing the assessment, keep these in sync between `content/assessment.md` and `src/index.js`: the form field `name`s vs the `SCORED` and `QUESTIONS` arrays; the `PERSONA_EXCLUDED` map (one copy in each file; `e2e/tests/key-sync.spec.js` diffs them along with the other lists here, and runs without secrets in every `npm test`); the `ai_usage` checkbox `value`s vs `hasCodeLikeUsage()`; the `ai_tool_tier` and `ai_code_share` option `value`s vs the multiplier logic in `computeRiskAssessment()`; the graded (Always/Sometimes/Never) answer `value`s for `code_reviewed` / `code_labeled` vs the `graded` branch of `riskFraction()`; the assistance checkbox `value`s vs `ASSISTANCE_VALUE_TO_LABEL`; and the `*_other` free-text field names (`ai_tools_other`, `ai_usage_other`, `assistance_other`) vs what the worker reads. A field added or renamed on one side but not the other is silently unscored or unreported. For the contact form, keep `content/contact.md`'s field names (`form_type`, `name`, `email`, `subject`, `message`, and the `website` honeypot) in sync with the `form_type === "contact"` branch in `src/index.js`.
 

@@ -10,7 +10,7 @@
 // Run it on its own:  npm run test:live-email
 const { test, expect, request } = require("@playwright/test");
 
-const WORKER_URL = process.env.WORKER_URL || "https://ai-assessment-worker.richard-dd5.workers.dev";
+const WORKER_URL = process.env.WORKER_URL || "https://whoownsthecode-assessment.richard-dd5.workers.dev";
 const TEST_SECRET = process.env.WOTC_TEST_SECRET;
 const TEST_EMAIL_TO = process.env.TEST_EMAIL_TO;
 

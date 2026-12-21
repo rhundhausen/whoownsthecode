@@ -665,9 +665,8 @@ export default {
         // don't pile up test data in whoownsthecode@gmail.com and the preview
         // matches what a real submitter would receive.
         if (isYes(formData.testSend) && testEmail) {
-          const siteName = cleanDisplayName("Who Owns The Code");
           const result = await sendWithResend(env, {
-            from: `${siteName} <no-reply@buildmeasurelearn.com>`,
+            from: env.EMAIL_FROM,
             to: [testEmail],
             subject,
             text: preview.userEmail.text,
@@ -708,9 +707,9 @@ export default {
 
         const contact = { name: cName, email: cEmail, subject: cSubject, message: cMessage };
         const contactPayload = {
-          from: `${cleanDisplayName("Who Owns The Code")} <no-reply@buildmeasurelearn.com>`,
+          from: env.EMAIL_FROM,
           to: ["whoownsthecode@gmail.com"],
-          subject: cSubject ? `Contact: ${cleanDisplayName(cSubject)}` : `New contact from ${cleanDisplayName(cName)}`,
+          subject: `[Who Owns The Code] ${cSubject ? `Contact: ${cleanDisplayName(cSubject)}` : `New contact from ${cleanDisplayName(cName)}`}`,
           text: buildContactText(contact),
           html: buildContactHTML(contact),
         };
@@ -726,16 +725,15 @@ export default {
 
       // Assessment: the submitter promised their email for the report, so
       // require it rather than sending a broken payload to Resend.
-      const siteName = cleanDisplayName("Who Owns The Code");
       const name = formData.name ? String(formData.name).trim() : "Anonymous";
       const email = formData.email && String(formData.email).trim() ? String(formData.email).trim() : null;
       if (!email) return new Response("Email is required", { status: 400, headers: corsHeaders });
 
       // Internal copy: full detail including submitter info.
       const internalResult = await sendWithResend(env, {
-        from: `${siteName} <no-reply@buildmeasurelearn.com>`,
+        from: env.EMAIL_FROM,
         to: ["whoownsthecode@gmail.com"],
-        subject: `New assessment from ${cleanDisplayName(name)}`,
+        subject: `[Who Owns The Code] New assessment from ${cleanDisplayName(name)}`,
         text: buildAssessmentText(formData, "internal"),
         html: buildAssessmentHTML(formData, "internal"),
         reply_to: email,
@@ -747,15 +745,24 @@ export default {
 
       // Submitter copy: their report, without the internal Submitted-by block.
       // A failure here doesn't fail the request; the internal copy has their
-      // address for manual follow-up.
-      await sendWithResend(env, {
-        from: `${siteName} <no-reply@buildmeasurelearn.com>`,
-        to: [email],
-        subject: "Your AI code risk assessment from whoownsthecode.com",
-        text: buildAssessmentText(formData, "user"),
-        html: buildAssessmentHTML(formData, "user"),
-        reply_to: "whoownsthecode@gmail.com",
-      });
+      // address for manual follow-up. The Resend error is logged so it shows
+      // up in Workers observability.
+      try {
+        const userResult = await sendWithResend(env, {
+          from: env.EMAIL_FROM,
+          to: [email],
+          subject: "Your AI code risk assessment from whoownsthecode.com",
+          text: buildAssessmentText(formData, "user"),
+          html: buildAssessmentHTML(formData, "user"),
+          reply_to: "whoownsthecode@gmail.com",
+        });
+        if (!userResult.ok) {
+          const bodyStr = typeof userResult.body === "string" ? userResult.body : JSON.stringify(userResult.body);
+          console.error(`Visitor assessment email failed via Resend: ${userResult.status} ${userResult.statusText}\n${bodyStr}`);
+        }
+      } catch (userErr) {
+        console.error("Visitor assessment email threw:", userErr && userErr.stack ? userErr.stack : userErr);
+      }
 
       return new Response("Assessment submitted successfully!", { status: 200, headers: corsHeaders });
     } catch (err) {

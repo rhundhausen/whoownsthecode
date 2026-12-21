@@ -368,7 +368,7 @@ Answer a few questions about how your team uses AI to write code, and we’ll em
         }
         data.recaptchaToken = token;
         try {
-          const response = await fetch("https://ai-assessment-worker.richard-dd5.workers.dev", {
+          const response = await fetch("https://whoownsthecode-assessment.richard-dd5.workers.dev", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(data),
