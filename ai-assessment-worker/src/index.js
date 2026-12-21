@@ -626,6 +626,14 @@ export default {
 
       if (formData.website) return new Response("OK", { status: 200, headers: corsHeaders });
 
+      // Both addresses are Worker secrets. Stop before any external call if one
+      // is missing or blank; the log names the secret, the response does not.
+      const missingSecrets = ["EMAIL_FROM", "EMAIL_TO"].filter((key) => !env[key]?.trim());
+      if (missingSecrets.length) {
+        console.error(`Missing or blank Worker secret: ${missingSecrets.join(", ")}`);
+        return new Response("Internal Server Error", { status: 500, headers: corsHeaders });
+      }
+
       // Secret-gated test mode: with a valid X-Test-Secret header, skip
       // reCAPTCHA and Resend and return the computed scores plus both rendered
       // emails so automated tests can assert on them. Nothing is sent. Inactive
@@ -662,7 +670,7 @@ export default {
         };
         // Opt-in real send, still secret-gated. Delivers the USER variant only
         // to the submitter address (not the production inbox) so automated runs
-        // don't pile up test data in whoownsthecode@gmail.com and the preview
+        // don't pile up test data in the EMAIL_TO inbox and the preview
         // matches what a real submitter would receive.
         if (isYes(formData.testSend) && testEmail) {
           const result = await sendWithResend(env, {
@@ -708,7 +716,7 @@ export default {
         const contact = { name: cName, email: cEmail, subject: cSubject, message: cMessage };
         const contactPayload = {
           from: env.EMAIL_FROM,
-          to: ["whoownsthecode@gmail.com"],
+          to: [env.EMAIL_TO],
           subject: `[Who Owns The Code] ${cSubject ? `Contact: ${cleanDisplayName(cSubject)}` : `New contact from ${cleanDisplayName(cName)}`}`,
           text: buildContactText(contact),
           html: buildContactHTML(contact),
@@ -732,7 +740,7 @@ export default {
       // Internal copy: full detail including submitter info.
       const internalResult = await sendWithResend(env, {
         from: env.EMAIL_FROM,
-        to: ["whoownsthecode@gmail.com"],
+        to: [env.EMAIL_TO],
         subject: `[Who Owns The Code] New assessment from ${cleanDisplayName(name)}`,
         text: buildAssessmentText(formData, "internal"),
         html: buildAssessmentHTML(formData, "internal"),
@@ -754,7 +762,7 @@ export default {
           subject: "Your AI code risk assessment from whoownsthecode.com",
           text: buildAssessmentText(formData, "user"),
           html: buildAssessmentHTML(formData, "user"),
-          reply_to: "whoownsthecode@gmail.com",
+          reply_to: env.EMAIL_TO,
         });
         if (!userResult.ok) {
           const bodyStr = typeof userResult.body === "string" ? userResult.body : JSON.stringify(userResult.body);

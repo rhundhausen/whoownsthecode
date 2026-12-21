@@ -10,7 +10,10 @@ Two independent deployable parts:
    `static/css/custom.css`.
 2. **`ai-assessment-worker/`** - a standalone Cloudflare Worker that scores the AI
    risk assessment and handles the contact form, emailing results via Resend.
-   Deploys separately (manual `npm run deploy`).
+   Deploys separately (manual `npm run deploy`). It needs five Worker secrets:
+   `EMAIL_FROM`, `EMAIL_TO`, `RECAPTCHA_SECRET`, `RESEND_API_KEY`, and
+   `TEST_SECRET`. For local runs, set them in `ai-assessment-worker/.dev.vars`
+   (untracked).
 
 End-to-end Playwright checks live in `e2e/`.
 

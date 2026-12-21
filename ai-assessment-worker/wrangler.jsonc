@@ -7,9 +7,6 @@
 	"name": "whoownsthecode-forms",
 	"main": "src/index.js",
 	"compatibility_date": "2025-08-06",
-	"vars": {
-		"EMAIL_FROM": "Who Owns The Code <whoownsthecode@accentient.com>"
-	},
 	"observability": {
 		"enabled": true
 	}
