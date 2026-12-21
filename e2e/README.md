@@ -115,6 +115,6 @@ npm run test:emails   :: Emails only   (needs WOTC_TEST_SECRET + TEST_EMAIL_TO)
 | Variable | Used by | Default |
 | --- | --- | --- |
 | `SITE_URL` | UI | `https://whoownsthecode.com` |
-| `WORKER_URL` | Results, Emails | `https://whoownsthecode-assessment.richard-dd5.workers.dev` |
+| `WORKER_URL` | Results, Emails | `https://whoownsthecode-forms.richard-dd5.workers.dev` |
 | `WOTC_TEST_SECRET` | Results, Emails | unset (groups skip) |
 | `TEST_EMAIL_TO` | Emails | unset (group skips) |

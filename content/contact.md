@@ -50,7 +50,7 @@ Have feedback? Questions? Want to collaborate or attend a workshop? We’d love 
       grecaptcha.ready(function () {
         grecaptcha.execute("6Lf_I5wrAAAAAKATl51T-YdiY00ZjOVdmuk-M2GX", { action: "submit" }).then(async function (token) {
           try {
-            var res = await fetch("https://whoownsthecode-assessment.richard-dd5.workers.dev", {
+            var res = await fetch("https://whoownsthecode-forms.richard-dd5.workers.dev", {
               method: "POST",
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify({
