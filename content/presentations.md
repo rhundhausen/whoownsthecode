@@ -7,7 +7,7 @@ description: "Talks and transcripts from Bradlee Frazer and Richard Hundhausen o
 #### Inspect and Adapt
 December 2026 | [Listen](https://www.buzzsprout.com/688740/episodes/20300112)
 
-Episode 72 of Construx's *Inspect and Adapt* podcast, *Copyright and AI-Generated Code*, features host Mark Griffin and Construx principal consultant Steve Tockey in conversation with Brad Frazer and Richard Hundhausen, a follow-on to the show's earlier episode on intellectual property in software. Brad lays out the copyright basics (human authorship, fixation, work for hire, and assignments) and the line of cases from *Thaler v. Perlmutter* to the pending *Allen v. Perlmutter*, and explains why a "co-authored by" line in AI-generated code carries no weight in court. Steve brings model-driven development into the discussion, which leads to the question of where the intellectual property actually lives: the human-authored model, the generated code, or a patent on what the model describes.
+Episode 72 of Construx's *Inspect and Adapt* podcast, *Copyright and AI-Generated Code*, features host Mark Griffin and Construx principal consultant Steve Tockey in conversation with Brad Frazer and Richard Hundhausen, a follow-on to the show's earlier episode on intellectual property in software. Brad lays out the copyright basics (human authorship, fixation, work for hire, and assignments) and the line of cases from *Thaler v. Perlmutter* to the pending *Allen v. Perlmutter*, and explains why a "co-authored by" line in AI-generated code carries no weight in court.
 
 Clips: [Define copyright](https://www.youtube.com/watch?v=EuiYmiWDE3k) | [Vibe coding copyright?](https://www.youtube.com/watch?v=ayRB4tjdUkY) | [Court decisions](https://www.youtube.com/watch?v=fqJUmSWuCDU)
 
